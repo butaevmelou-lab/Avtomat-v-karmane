@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
   m_Name: FloorPoint2
   m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.RuleTile
-  m_DefaultSprite: {fileID: 1055909975, guid: d641e410bd95b4247bfbdbc710f87bd8, type: 3}
+  m_DefaultSprite: {fileID: -1347532211411968617, guid: 2d8e9a71368ecaa4587e12772c585ace, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 1
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
-    - {fileID: 1055909975, guid: d641e410bd95b4247bfbdbc710f87bd8, type: 3}
-    - {fileID: 6828908663453297030, guid: d641e410bd95b4247bfbdbc710f87bd8, type: 3}
-    - {fileID: -7255497285719700247, guid: d641e410bd95b4247bfbdbc710f87bd8, type: 3}
-    - {fileID: 5299400320964040512, guid: d641e410bd95b4247bfbdbc710f87bd8, type: 3}
+    - {fileID: -1347532211411968617, guid: 2d8e9a71368ecaa4587e12772c585ace, type: 3}
+    - {fileID: 6891631753638271631, guid: 2d8e9a71368ecaa4587e12772c585ace, type: 3}
+    - {fileID: 5299400320964040512, guid: 2d8e9a71368ecaa4587e12772c585ace, type: 3}
+    - {fileID: 6828908663453297030, guid: 2d8e9a71368ecaa4587e12772c585ace, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
