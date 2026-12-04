@@ -143,9 +143,9 @@ TextureImporter:
       name: Doors 1_1
       rect:
         serializedVersion: 2
-        x: 54
+        x: 55
         y: 26
-        width: 60
+        width: 58
         height: 101
       alignment: 9
       pivot: {x: 0.5, y: 0.13}
@@ -183,6 +183,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Doors 1_3
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 28
+        width: 9
+        height: 98
+      alignment: 9
+      pivot: {x: -2.2, y: 0.115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fed5046f3ee5cbb4aa80f14f52cd614d
+      internalID: -1821062457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -200,6 +222,7 @@ TextureImporter:
       Doors 1_0: -6447937962264829219
       Doors 1_1: 4953344534363674411
       Doors 1_2: -200974919
+      Doors 1_3: -1821062457
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
