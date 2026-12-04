@@ -15,7 +15,7 @@ MonoBehaviour:
   characterName: "\u041A\u043E\u0442 \u0428\u0430\u043C\u043F\u0443\u0440"
   description: "\u043A\u043E\u0442 \u0438\u0442 \u043C\u043E\u0441\u043A\u0432\u044B"
   prefab: {fileID: 637041716314796924, guid: bb0745a9b46d2f147bc7681d2c720258, type: 3}
-  menuIcon: {fileID: 1894470127132318777, guid: 769392f42e4392a4585ef3a07f3a20d5, type: 3}
+  menuIcon: {fileID: -3157270826898104643, guid: 29e146f08db42d9429690515150af405, type: 3}
   normalStateSprite: {fileID: 1894470127132318777, guid: 769392f42e4392a4585ef3a07f3a20d5, type: 3}
   selectedStateSprite: {fileID: -7479332418801052408, guid: 049d9046ff859284bbeb95e2f2cf606e, type: 3}
   fullCharacterSprite: {fileID: -3157270826898104643, guid: 29e146f08db42d9429690515150af405, type: 3}
