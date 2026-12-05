@@ -16,16 +16,23 @@ public class LoadingManager : MonoBehaviour
 
     public void StartGame()
     {
-        StartCoroutine(LoadGameAsync());
+        if (CharacterSelection.Instance == null || !CharacterSelection.Instance.CanStartGame)
+        {
+            Debug.LogWarning("Нельзя начать игру: не выбрана локация или персонаж!");
+            return;
+        }
+
+        string sceneToLoad = CharacterSelection.Instance.locations[CharacterSelection.Instance.SelectedLocationIndex].sceneName;
+        StartCoroutine(LoadGameAsync(sceneToLoad));
     }
 
-    IEnumerator LoadGameAsync()
+    IEnumerator LoadGameAsync(string sceneName)
     {
         if (loadingScreen != null) loadingScreen.SetActive(true);
         if (progressBar != null) progressBar.value = 0f;
 
         float startTime = Time.time;
-        AsyncOperation operation = SceneManager.LoadSceneAsync(gameSceneName);
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
         operation.allowSceneActivation = false; // не переключать сцену сразу
 
         // Крутим прогресс, пока не выполним два условия:

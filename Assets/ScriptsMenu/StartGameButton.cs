@@ -17,7 +17,8 @@ public class StartGameButton : MonoBehaviour
         if (CharacterSelection.Instance != null)
             CharacterSelection.Instance.OnSelectionChanged += UpdateVisibility;
 
-        UpdateVisibility(CharacterSelection.Instance != null && CharacterSelection.Instance.HasValidSelection);
+        // ИСПРАВЛЕНО ТУТ
+        UpdateVisibility(CharacterSelection.Instance != null && CharacterSelection.Instance.CanStartGame);
     }
 
     private void OnDestroy()
@@ -26,9 +27,9 @@ public class StartGameButton : MonoBehaviour
             CharacterSelection.Instance.OnSelectionChanged -= UpdateVisibility;
     }
 
-    private void UpdateVisibility(bool hasValidSelection)
+    private void UpdateVisibility(bool canStart)
     {
         if (visualRoot != null)
-            visualRoot.SetActive(hasValidSelection);
+            visualRoot.SetActive(canStart);
     }
 }

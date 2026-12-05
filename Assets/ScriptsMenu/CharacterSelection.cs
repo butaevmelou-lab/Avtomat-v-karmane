@@ -5,15 +5,34 @@ public class CharacterSelection : MonoBehaviour
 {
     public static CharacterSelection Instance;
 
-    [Header("Все персонажи (по порядку)")]
+    [Header("Персонажи")]
     public CharacterData[] characters;
 
-    private int selectedIndex = -1;
-    public int SelectedIndex => selectedIndex;
-    public bool HasValidSelection => selectedIndex >= 0 && IsUnlocked(selectedIndex);
+    [Header("Локации")]
+    public LocationData[] locations;
 
+    // --- СОСТОЯНИЕ ПЕРСОНАЖА ---
+    private int selectedCharacterIndex = -1;
+    public int SelectedCharacterIndex => selectedCharacterIndex;
+    public bool HasValidCharacter => selectedCharacterIndex >= 0 && IsCharacterUnlocked(selectedCharacterIndex);
+
+    // --- СОСТОЯНИЕ ЛОКАЦИИ ---
+    private int selectedLocationIndex = -1;
+    public int SelectedLocationIndex => selectedLocationIndex;
+    public bool HasValidLocation => selectedLocationIndex >= 0 && IsLocationUnlocked(selectedLocationIndex);
+
+    // --- ОБЩЕЕ СОСТОЯНИЕ (для кнопки "Начать игру") ---
+    public bool CanStartGame => HasValidCharacter && HasValidLocation;
+
+    // События для персонажей
     public event Action<int> OnCharacterClicked;
     public event Action<int> OnCharacterFocused;
+
+    // События для локаций
+    public event Action<int> OnLocationClicked;
+    public event Action<int> OnLocationFocused;
+
+    // Общее событие (вызывается при любом изменении)
     public event Action<bool> OnSelectionChanged;
 
     private void Awake()
@@ -29,7 +48,8 @@ public class CharacterSelection : MonoBehaviour
         }
     }
 
-    public bool IsUnlocked(int index)
+    // --- ПРОВЕРКИ ---
+    public bool IsCharacterUnlocked(int index)
     {
         return index >= 0 && index < characters.Length
             && characters[index] != null
@@ -37,25 +57,67 @@ public class CharacterSelection : MonoBehaviour
             && characters[index].isUnlocked;
     }
 
+    public bool IsLocationUnlocked(int index)
+    {
+        return index >= 0 && index < locations.Length
+            && locations[index] != null
+            && locations[index].isUnlocked;
+    }
+
+    // --- ВЫБОР ПЕРСОНАЖА ---
     public void SelectCharacter(int index)
     {
+        if (index == -1) // Сброс
+        {
+            selectedCharacterIndex = -1;
+            OnCharacterClicked?.Invoke(-1);
+            OnSelectionChanged?.Invoke(CanStartGame);
+            return;
+        }
+
         if (index < 0 || index >= characters.Length) return;
         if (characters[index] == null) return;
 
         OnCharacterClicked?.Invoke(index);
         OnCharacterFocused?.Invoke(index);
 
-        if (IsUnlocked(index))
-        {
-            selectedIndex = index;
-            Debug.Log($"Выбран персонаж: {characters[index].characterName}");
-        }
+        if (IsCharacterUnlocked(index))
+            selectedCharacterIndex = index;
         else
+            selectedCharacterIndex = -1;
+
+        OnSelectionChanged?.Invoke(CanStartGame);
+    }
+
+    // --- ВЫБОР ЛОКАЦИИ ---
+    public void SelectLocation(int index)
+    {
+        if (index == -1) // Сброс
         {
-            selectedIndex = -1;
-            Debug.Log("Персонаж заблокирован");
+            selectedLocationIndex = -1;
+            OnLocationClicked?.Invoke(-1);
+            OnSelectionChanged?.Invoke(CanStartGame);
+            return;
         }
 
-        OnSelectionChanged?.Invoke(HasValidSelection);
+        if (index < 0 || index >= locations.Length) return;
+        if (locations[index] == null) return;
+
+        OnLocationClicked?.Invoke(index);
+        OnLocationFocused?.Invoke(index);
+
+        if (IsLocationUnlocked(index))
+            selectedLocationIndex = index;
+        else
+            selectedLocationIndex = -1;
+
+        OnSelectionChanged?.Invoke(CanStartGame);
+    }
+
+    // Сброс всего (например, при возврате в главное меню)
+    public void ResetAll()
+    {
+        SelectCharacter(-1);
+        SelectLocation(-1);
     }
 }
