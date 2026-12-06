@@ -1,19 +1,21 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
+using TMPro;
 
 public class LoadingManager : MonoBehaviour
 {
-    public GameObject loadingScreen;
-    public Slider progressBar;
-    public float minLoadingTime = 1.5f;
+    [Header("UI Элементы")]
+    public GameObject loadingScreen;     // Панель загрузки
+    public TMP_Text loadingText;         // Текст "Загрузка"
+
+    [Header("Настройки")]
+    public float minLoadingTime = 2f;    // Минимальное время загрузки
 
     public void StartGame()
     {
         if (CharacterSelection.Instance == null || !CharacterSelection.Instance.CanStartGame) return;
 
-        // Берем имя сцены из выбранной локации
         string sceneToLoad = CharacterSelection.Instance.locations[CharacterSelection.Instance.SelectedLocationIndex].sceneName;
         StartCoroutine(LoadGameAsync(sceneToLoad));
     }
@@ -21,21 +23,37 @@ public class LoadingManager : MonoBehaviour
     IEnumerator LoadGameAsync(string sceneName)
     {
         if (loadingScreen != null) loadingScreen.SetActive(true);
-        if (progressBar != null) progressBar.value = 0f;
 
         float startTime = Time.time;
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
         operation.allowSceneActivation = false;
 
+        int dotCount = 0;
+        float dotTimer = 0f;
+
+        // Ждем, пока сцена не загрузится И не пройдет minLoadingTime
         while (operation.progress < 0.9f || Time.time - startTime < minLoadingTime)
         {
-            float displayProgress = Mathf.Min(Mathf.Clamp01(operation.progress / 0.9f), Mathf.Clamp01((Time.time - startTime) / minLoadingTime));
-            if (progressBar != null) progressBar.value = displayProgress;
+            // Меняем текст с точками
+            if (loadingText != null)
+            {
+                dotTimer += Time.deltaTime;
+                if (dotTimer >= 0.4f)
+                {
+                    dotTimer = 0f;
+                    dotCount++;
+                    if (dotCount > 3) dotCount = 0;
+
+                    string dots = new string('.', dotCount);
+                    loadingText.text = "Загрузка" + dots;
+                }
+            }
             yield return null;
         }
 
-        if (progressBar != null) progressBar.value = 1f;
-        yield return new WaitForSeconds(0.2f);
+        if (loadingText != null) loadingText.text = "Загрузка...";
+        yield return new WaitForSeconds(0.3f);
+
         operation.allowSceneActivation = true;
     }
 }
