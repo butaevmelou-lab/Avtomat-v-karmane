@@ -6,14 +6,7 @@ public class LocationButton : MonoBehaviour
 {
     public int locationIndex;
     public Button button;
-
-    [Header("Картинка локации")]
     public Image locationImage;
-
-    [Header("Фон (меняется)")]
-    public Image stateImage;
-
-    [Header("Имя локации")]
     public TMP_Text nameText;
 
     private void Start()
@@ -23,7 +16,6 @@ public class LocationButton : MonoBehaviour
 
         if (CharacterSelection.Instance != null)
         {
-            CharacterSelection.Instance.OnLocationClicked += UpdateState;
             CharacterSelection.Instance.OnSelectionChanged += RefreshState;
 
             if (locationIndex >= 0 && locationIndex < CharacterSelection.Instance.locations.Length)
@@ -35,37 +27,31 @@ public class LocationButton : MonoBehaviour
                         locationImage.sprite = data.menuIcon;
                     if (nameText != null)
                         nameText.text = data.isUnlocked ? data.locationName : "???";
-                    if (stateImage != null && data.backgroundSprite != null)
-                        stateImage.sprite = data.backgroundSprite;
                 }
             }
         }
-        RefreshState(CharacterSelection.Instance != null && CharacterSelection.Instance.CanStartGame);
     }
 
     private void OnDestroy()
     {
         if (CharacterSelection.Instance != null)
-        {
-            CharacterSelection.Instance.OnLocationClicked -= UpdateState;
             CharacterSelection.Instance.OnSelectionChanged -= RefreshState;
-        }
-    }
-
-    private void UpdateState(int clickedIdx)
-    {
-        if (stateImage == null || CharacterSelection.Instance == null) return;
-        var data = CharacterSelection.Instance.locations[locationIndex];
-        if (data == null) return;
-
-        // Если кликнули — меняем прозрачность или цвет (или спрайт)
-        stateImage.color = (clickedIdx == locationIndex) ? Color.white : new Color(1, 1, 1, 0.5f);
     }
 
     private void RefreshState(bool canStart)
     {
-        if (stateImage == null || CharacterSelection.Instance == null) return;
+        if (button == null || CharacterSelection.Instance == null) return;
+
+        // Если эта кнопка выбрана - включаем состояние Selected, иначе Normal
         bool isSelected = CharacterSelection.Instance.SelectedLocationIndex == locationIndex;
-        stateImage.color = isSelected ? Color.white : new Color(1, 1, 1, 0.5f);
+
+        if (isSelected)
+            button.Select(); // Включает Selected Color
+        else
+        {
+            // Принудительно сбрасываем выделение (возвращаем Normal Color)
+            if (UnityEngine.EventSystems.EventSystem.current != null)
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+        }
     }
 }

@@ -3,21 +3,12 @@ using UnityEngine.UI;
 
 public class StartGameButton : MonoBehaviour
 {
-    public Button button;
-    public GameObject visualRoot;
-
-    private void Awake()
-    {
-        if (button == null) button = GetComponent<Button>();
-        if (visualRoot == null) visualRoot = gameObject;
-    }
+    public GameObject visualRoot; // Сюда кидаем саму кнопку
 
     private void Start()
     {
         if (CharacterSelection.Instance != null)
             CharacterSelection.Instance.OnSelectionChanged += UpdateVisibility;
-
-        // ИСПРАВЛЕНО ТУТ
         UpdateVisibility(CharacterSelection.Instance != null && CharacterSelection.Instance.CanStartGame);
     }
 
@@ -29,7 +20,6 @@ public class StartGameButton : MonoBehaviour
 
     private void UpdateVisibility(bool canStart)
     {
-        if (visualRoot != null)
-            visualRoot.SetActive(canStart);
+        if (visualRoot != null) visualRoot.SetActive(canStart);
     }
 }
