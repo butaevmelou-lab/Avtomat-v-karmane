@@ -20,7 +20,6 @@ public class CharacterInfoPanel : MonoBehaviour
         if (CharacterSelection.Instance != null)
             CharacterSelection.Instance.OnCharacterFocused += ShowCharacter;
 
-        // Панель пустая до первого клика
         ClearPanel();
     }
 
@@ -35,19 +34,8 @@ public class CharacterInfoPanel : MonoBehaviour
         if (nameText != null) nameText.text = "";
         if (descriptionText != null) descriptionText.text = "";
         if (unlockText != null) unlockText.text = "";
-
-        if (characterImage != null)
-        {
-            characterImage.sprite = null;
-            characterImage.gameObject.SetActive(false);
-        }
-
-        if (weaponImage != null)
-        {
-            weaponImage.sprite = null;
-            weaponImage.gameObject.SetActive(false);
-        }
-
+        if (characterImage != null) { characterImage.sprite = null; characterImage.gameObject.SetActive(false); }
+        if (weaponImage != null) { weaponImage.sprite = null; weaponImage.gameObject.SetActive(false); }
         unlockedGroup?.SetActive(false);
         lockedGroup?.SetActive(false);
     }
@@ -58,7 +46,8 @@ public class CharacterInfoPanel : MonoBehaviour
         var data = CharacterSelection.Instance.characters[index];
         if (data == null) return;
 
-        bool unlocked = CharacterSelection.Instance.IsUnlocked(index);
+        // ИСПРАВЛЕНО ТУТ
+        bool unlocked = CharacterSelection.Instance.IsCharacterUnlocked(index);
 
         nameText.text = unlocked ? data.characterName : "???";
 

@@ -6,13 +6,15 @@ public class SpawnPlayer : MonoBehaviour
 
     private void Start()
     {
-        if (CharacterSelection.Instance == null || !CharacterSelection.Instance.HasValidSelection)
+        // ИСПРАВЛЕНО ТУТ
+        if (CharacterSelection.Instance == null || !CharacterSelection.Instance.CanStartGame)
         {
-            Debug.LogError("Нет валидного выбора персонажа!");
+            Debug.LogError("Нет валидного выбора персонажа или локации!");
             return;
         }
 
-        var data = CharacterSelection.Instance.characters[CharacterSelection.Instance.SelectedIndex];
+        // ИСПРАВЛЕНО ТУТ
+        var data = CharacterSelection.Instance.characters[CharacterSelection.Instance.SelectedCharacterIndex];
         Instantiate(data.prefab, spawnPoint.position, spawnPoint.rotation);
     }
 }
