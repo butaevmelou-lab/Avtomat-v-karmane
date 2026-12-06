@@ -16,6 +16,9 @@ public class LoadingManager : MonoBehaviour
     {
         if (CharacterSelection.Instance == null || !CharacterSelection.Instance.CanStartGame) return;
 
+        if (GameDataManager.Instance != null)
+            GameDataManager.Instance.ResetData();
+
         string sceneToLoad = CharacterSelection.Instance.locations[CharacterSelection.Instance.SelectedLocationIndex].sceneName;
         StartCoroutine(LoadGameAsync(sceneToLoad));
     }
