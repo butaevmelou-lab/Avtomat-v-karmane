@@ -118,7 +118,7 @@ TextureImporter:
       name: Untitled 11-24-2026 11-01-35_0
       rect:
         serializedVersion: 2
-        x: 39
+        x: 40
         y: 1
         width: 26
         height: 28
@@ -132,6 +132,28 @@ TextureImporter:
       bones: []
       spriteID: d271a81055dfe4120800000000000000
       internalID: 2400134192974927661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled 11-24-2026 11-01-35_1
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 1
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601f74f44baa05d4f9bf7e4122ce1523
+      internalID: 546870763
       vertices: []
       indices: 
       edges: []
@@ -151,6 +173,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Untitled 11-24-2026 11-01-35_0: 2400134192974927661
+      Untitled 11-24-2026 11-01-35_1: 546870763
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
