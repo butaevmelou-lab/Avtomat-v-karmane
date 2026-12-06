@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 25
+  spritePixelsToUnits: 22.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,12 +121,12 @@ TextureImporter:
       name: Untitled 11-23-2026 07-29-23 1_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 34
-        width: 57
-        height: 94
+        x: 2
+        y: 35
+        width: 55
+        height: 92
       alignment: 9
-      pivot: {x: 0.50000006, y: 0.15}
+      pivot: {x: 0.5, y: 0.13}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,10 +143,10 @@ TextureImporter:
       name: Untitled 11-23-2026 07-29-23 1_1
       rect:
         serializedVersion: 2
-        x: 66
-        y: 74
-        width: 34
-        height: 50
+        x: 67
+        y: 75
+        width: 32
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -167,10 +167,10 @@ TextureImporter:
         serializedVersion: 2
         x: 102
         y: 35
-        width: 55
+        width: 54
         height: 70
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -179,6 +179,28 @@ TextureImporter:
       bones: []
       spriteID: 9c0eb44ee9a25df4dbea18e6a957876b
       internalID: -1434027664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled 11-23-2026 07-29-23 1_3
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 34
+        width: 6
+        height: 92
+      alignment: 9
+      pivot: {x: -3.4, y: 0.13}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd2532ce95c0900419da85071daa7cac
+      internalID: -176411284
       vertices: []
       indices: 
       edges: []
@@ -195,11 +217,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Untitled 11-23-2026 07-29-23 1_0: -6429535884142504514
       Untitled 11-23-2026 07-29-23 1_1: 2911147093705771536
       Untitled 11-23-2026 07-29-23 1_2: -1434027664
+      Untitled 11-23-2026 07-29-23 1_3: -176411284
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
