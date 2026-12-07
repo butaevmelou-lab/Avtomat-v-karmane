@@ -170,7 +170,7 @@ TextureImporter:
         width: 54
         height: 70
       alignment: 9
-      pivot: {x: 0.5, y: 0.13}
+      pivot: {x: 0.5, y: 0.18}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -205,6 +205,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Untitled 11-23-2026 07-29-23 1_4
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 35
+        width: 6
+        height: 70
+      alignment: 9
+      pivot: {x: -3.45, y: 0.18}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cbe979dbd9f47748bd48508e6586b32
+      internalID: 201359180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -225,6 +247,7 @@ TextureImporter:
       Untitled 11-23-2026 07-29-23 1_1: 2911147093705771536
       Untitled 11-23-2026 07-29-23 1_2: -1434027664
       Untitled 11-23-2026 07-29-23 1_3: -176411284
+      Untitled 11-23-2026 07-29-23 1_4: 201359180
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
