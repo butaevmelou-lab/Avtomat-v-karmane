@@ -88,12 +88,15 @@ public class GameDataManager : MonoBehaviour
         foreach (var b in playerBuffs)
             if (b.data == buff) return;
 
-        playerBuffs.Add(new PlayerBuff
+        PlayerBuff newBuff = new PlayerBuff
         {
             data = buff,
             level = 0,
             obtainedTime = playTime
-        });
+        };
+        playerBuffs.Add(newBuff);
+
+        ApplyBuffEffect(newBuff);
     }
 
     public void UpgradeBuff(BuffData buff)
@@ -103,7 +106,10 @@ public class GameDataManager : MonoBehaviour
             if (b.data == buff)
             {
                 if (b.level < buff.maxLevel)
+                {
                     b.level++;
+                    ApplyBuffEffect(b);
+                }
                 return;
             }
         }
@@ -114,5 +120,17 @@ public class GameDataManager : MonoBehaviour
         foreach (var b in playerBuffs)
             if (b.data == buff) return b;
         return null;
+    }
+
+    // Применение эффекта баффа
+    private void ApplyBuffEffect(PlayerBuff buff)
+    {
+        if (buff.data.mechanicType == "Health")
+        {
+            float delta = buff.DeltaValue;
+            if (PlayerHealth.Instance != null)
+                PlayerHealth.Instance.IncreaseMaxHealth(delta);
+        }
+        // Здесь позже добавим другие типы (Damage, Speed и т.д.)
     }
 }

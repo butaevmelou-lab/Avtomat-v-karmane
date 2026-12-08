@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: 2512735117609126128}
   - component: {fileID: 2552238482398706229}
   - component: {fileID: 5173294477101273515}
+  - component: {fileID: -5069565349032918334}
+  - component: {fileID: 3649458271990186205}
+  - component: {fileID: 6516245540784670556}
   m_Layer: 0
   m_Name: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F19_20261129192256_0"
   m_TagString: Untagged
@@ -30,7 +33,7 @@ Transform:
   m_GameObject: {fileID: 637041716314796924}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22.78, y: -0.64, z: 0}
+  m_LocalPosition: {x: 22.693, y: 2.479, z: 0}
   m_LocalScale: {x: 0.523043, y: 0.523043, z: 0.523043}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -204,3 +207,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
+--- !u!114 &-5069565349032918334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637041716314796924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf7fcbce8bda214abe8a996c0e54c1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthBar
+  healthBarFill: {fileID: 0}
+  fullWidth: 1
+--- !u!114 &3649458271990186205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637041716314796924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f5ce549a4a83d48ba682a96f59fb74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRegen
+  healInterval: 1
+--- !u!114 &6516245540784670556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637041716314796924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a256ec88872171468b0729d85943e81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
+  currentHealth: 140
