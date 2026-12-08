@@ -6,7 +6,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
 
-    public float speed = 5f;
+    [Header("Настройки скорости")]
+    public float baseSpeed = 5f; // Базовая скорость (ваша старая speed)
+    private float currentSpeed;  // Текущая скорость с учетом баффов
 
     // Переменные для запоминания направления
     private float lastMoveX = 0f;
@@ -17,21 +19,26 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        currentSpeed = baseSpeed;
     }
 
     void Update()
     {
+        // 1. Пересчитываем скорость (с учетом баффов)
+        CalculateSpeed();
+
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 
-        // 1. Движение (фикс скольжения вниз)
-        rb.linearVelocity = new Vector2(moveX * speed, moveY * speed);
+        // 2. Движение (используем currentSpeed вместо baseSpeed)
+        rb.linearVelocity = new Vector2(moveX * currentSpeed, moveY * currentSpeed);
 
-        // 2. Передаем текущее движение для анимации ходьбы
+        // 3. Передаем текущее движение для анимации ходьбы
         animator.SetFloat("MoveX", moveX);
         animator.SetFloat("MoveY", moveY);
 
-        // 3. Проверка: идет герой или стоит
+        // 4. Проверка: идет герой или стоит
         if (moveX != 0 || moveY != 0)
         {
             animator.SetBool("IsWalking", true);
@@ -45,11 +52,29 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("IsWalking", false);
         }
 
-        // 4. Передаем последнее направление для состояния Покоя (Idle)
+        // 5. Передаем последнее направление для состояния Покоя (Idle)
         animator.SetFloat("LastX", lastMoveX);
         animator.SetFloat("LastY", lastMoveY);
+    }
 
-        // 5. Отражение спрайта (если у вас есть анимации влево/вправо, это можно отключить)
-       
+    // Метод для расчета скорости с учетом баффов
+    void CalculateSpeed()
+    {
+        float speedBonusPercent = 0f;
+
+        // Ищем баффы скорости в GameDataManager
+        if (GameDataManager.Instance != null)
+        {
+            foreach (var buff in GameDataManager.Instance.playerBuffs)
+            {
+                if (buff.data.mechanicType == "Speed")
+                {
+                    speedBonusPercent += buff.CurrentValue;
+                }
+            }
+        }
+
+        // Применяем бонус. Если баффов нет, бонус = 0, и скорость = baseSpeed
+        currentSpeed = baseSpeed * (1f + speedBonusPercent / 100f);
     }
 }

@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 2512735117609126128}
   - component: {fileID: 2552238482398706229}
   - component: {fileID: 5173294477101273515}
-  - component: {fileID: -5069565349032918334}
   - component: {fileID: 3649458271990186205}
   - component: {fileID: 6516245540784670556}
+  - component: {fileID: 8239649436016924611}
   m_Layer: 0
   m_Name: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F19_20261129192256_0"
   m_TagString: Untagged
@@ -206,21 +206,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8120292c088d484eada562e57102278, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 5
---- !u!114 &-5069565349032918334
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 637041716314796924}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bbf7fcbce8bda214abe8a996c0e54c1a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthBar
-  healthBarFill: {fileID: 0}
-  fullWidth: 1
+  baseSpeed: 5
 --- !u!114 &3649458271990186205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,3 +234,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
   currentHealth: 140
+--- !u!114 &8239649436016924611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637041716314796924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37e7030699ce5c347a48fbb3964ed820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestDamage
