@@ -19,8 +19,8 @@ MonoBehaviour:
   mechanicType: Regen
   description: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442 +1 HP \u0432 \u0441\u0435\u043A\u0443\u043D\u0434\u0443 \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C"
   valuesPerLevel:
-  - 10
-  - 20
-  - 30
-  - 40
-  - 50
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
