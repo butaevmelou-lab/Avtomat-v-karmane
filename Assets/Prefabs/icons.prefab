@@ -126,6 +126,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 726a63f8ca0615e47b37295e4ed42808, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IconWithLevel
+  icon: {fileID: 7271547157789267462}
+  levelText: {fileID: 4549784109527693841}
 --- !u!1 &7066501671554929192
 GameObject:
   m_ObjectHideFlags: 0

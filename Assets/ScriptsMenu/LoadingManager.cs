@@ -16,8 +16,30 @@ public class LoadingManager : MonoBehaviour
     {
         if (CharacterSelection.Instance == null || !CharacterSelection.Instance.CanStartGame) return;
 
+        // --- СОХРАНЕНИЕ ДАННЫХ ВЫБОРА В GAMEDATAMANAGER ---
         if (GameDataManager.Instance != null)
+        {
             GameDataManager.Instance.ResetData();
+
+            int charIndex = CharacterSelection.Instance.SelectedCharacterIndex;
+            int locIndex = CharacterSelection.Instance.SelectedLocationIndex;
+
+            if (charIndex >= 0 && charIndex < CharacterSelection.Instance.characters.Length)
+            {
+                var charData = CharacterSelection.Instance.characters[charIndex];
+                GameDataManager.Instance.characterName = charData.characterName;
+
+                // Берем большую картинку персонажа для окна результатов
+                GameDataManager.Instance.characterIcon = charData.fullCharacterSprite;
+            }
+
+            if (locIndex >= 0 && locIndex < CharacterSelection.Instance.locations.Length)
+            {
+                var locData = CharacterSelection.Instance.locations[locIndex];
+                GameDataManager.Instance.locationName = locData.locationName; // Или locData.name, если поля нет
+            }
+        }
+        // --------------------------------------------------
 
         string sceneToLoad = CharacterSelection.Instance.locations[CharacterSelection.Instance.SelectedLocationIndex].sceneName;
         StartCoroutine(LoadGameAsync(sceneToLoad));
@@ -34,10 +56,8 @@ public class LoadingManager : MonoBehaviour
         int dotCount = 0;
         float dotTimer = 0f;
 
-        // Ждем, пока сцена не загрузится И не пройдет minLoadingTime
         while (operation.progress < 0.9f || Time.time - startTime < minLoadingTime)
         {
-            // Меняем текст с точками
             if (loadingText != null)
             {
                 dotTimer += Time.deltaTime;

@@ -5,20 +5,21 @@ public class GameDataManager : MonoBehaviour
 {
     public static GameDataManager Instance;
 
+    [Header("Данные персонажа")]
+    public string characterName = "Игрок";
+    public Sprite characterIcon; // <-- Картинка выбранного персонажа
+
     [Header("Статистика игрока")]
     public float playTime = 0f;
     public int goldEarned = 0;
     public int enemiesKilled = 0;
-    public string characterName = "Игрок";
     public string locationName = "Локация 1";
 
     [Header("Состояние игры")]
     public bool isGameActive = false;
 
-    [Header("Оружие игрока")]
+    [Header("Оружие и Баффы")]
     public List<PlayerWeapon> playerWeapons = new List<PlayerWeapon>();
-
-    [Header("Баффы игрока")]
     public List<PlayerBuff> playerBuffs = new List<PlayerBuff>();
 
     void Awake()
@@ -42,22 +43,17 @@ public class GameDataManager : MonoBehaviour
         playerWeapons.Clear();
         playerBuffs.Clear();
         isGameActive = false;
+        // characterName и characterIcon не сбрасываем, так как их выбирают в меню
     }
 
     // ---------- ОРУЖИЕ ----------
     public void AddWeapon(WeaponData weapon)
     {
         if (weapon == null) return;
-
         foreach (var w in playerWeapons)
             if (w.data == weapon) return;
 
-        playerWeapons.Add(new PlayerWeapon
-        {
-            data = weapon,
-            upgradeLevel = 0,
-            obtainedTime = playTime
-        });
+        playerWeapons.Add(new PlayerWeapon { data = weapon, upgradeLevel = 0, obtainedTime = playTime });
     }
 
     public void UpgradeWeapon(WeaponData weapon)
@@ -66,8 +62,7 @@ public class GameDataManager : MonoBehaviour
         {
             if (w.data == weapon)
             {
-                if (w.upgradeLevel < weapon.maxUpgradeLevel)
-                    w.upgradeLevel++;
+                if (w.upgradeLevel < weapon.maxUpgradeLevel) w.upgradeLevel++;
                 return;
             }
         }
@@ -75,8 +70,7 @@ public class GameDataManager : MonoBehaviour
 
     public PlayerWeapon GetWeapon(WeaponData weapon)
     {
-        foreach (var w in playerWeapons)
-            if (w.data == weapon) return w;
+        foreach (var w in playerWeapons) if (w.data == weapon) return w;
         return null;
     }
 
@@ -84,18 +78,11 @@ public class GameDataManager : MonoBehaviour
     public void AddBuff(BuffData buff)
     {
         if (buff == null) return;
-
         foreach (var b in playerBuffs)
             if (b.data == buff) return;
 
-        PlayerBuff newBuff = new PlayerBuff
-        {
-            data = buff,
-            level = 0,
-            obtainedTime = playTime
-        };
+        PlayerBuff newBuff = new PlayerBuff { data = buff, level = 0, obtainedTime = playTime };
         playerBuffs.Add(newBuff);
-
         ApplyBuffEffect(newBuff);
     }
 
@@ -117,20 +104,16 @@ public class GameDataManager : MonoBehaviour
 
     public PlayerBuff GetBuff(BuffData buff)
     {
-        foreach (var b in playerBuffs)
-            if (b.data == buff) return b;
+        foreach (var b in playerBuffs) if (b.data == buff) return b;
         return null;
     }
 
-    // Применение эффекта баффа
     private void ApplyBuffEffect(PlayerBuff buff)
     {
         if (buff.data.mechanicType == "Health")
         {
-            float delta = buff.DeltaValue;
             if (PlayerHealth.Instance != null)
-                PlayerHealth.Instance.IncreaseMaxHealth(delta);
+                PlayerHealth.Instance.IncreaseMaxHealth(buff.DeltaValue);
         }
-        // Здесь позже добавим другие типы (Damage, Speed и т.д.)
     }
 }

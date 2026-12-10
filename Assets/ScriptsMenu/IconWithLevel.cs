@@ -1,16 +1,15 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class IconWithLevel : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public Image icon;
+    public TextMeshProUGUI levelText;
 
-    // Update is called once per frame
-    void Update()
+    public void Setup(Sprite sprite, int level)
     {
-        
+        icon.sprite = sprite;
+        levelText.text = level.ToString();
     }
 }
