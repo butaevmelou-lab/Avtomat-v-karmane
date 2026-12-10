@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: c77e4393f4da04b408d6371a1c8c7b3c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2776884987916180638
+    second: Untitled 12-10-2026 01-33-16_0
+  - first:
+      213: 583112432484167723
+    second: Untitled 12-10-2026 01-33-16_1
+  - first:
+      213: -4384016836173923425
+    second: Untitled 12-10-2026 01-33-16_2
+  - first:
+      213: -7297390399651267294
+    second: Untitled 12-10-2026 01-33-16_3
+  - first:
+      213: -2861723708720574297
+    second: Untitled 12-10-2026 01-33-16_4
+  - first:
+      213: 2221423593968640030
+    second: Untitled 12-10-2026 01-33-16_5
+  - first:
+      213: -5289641909597759195
+    second: Untitled 12-10-2026 01-33-16_6
+  - first:
+      213: 5295653276435244587
+    second: Untitled 12-10-2026 01-33-16_7
+  - first:
+      213: -2287737229137281708
+    second: Untitled 12-10-2026 01-33-16_8
+  - first:
+      213: -2587324297072945922
+    second: Untitled 12-10-2026 01-33-16_9
+  - first:
+      213: -6320099306144685723
+    second: Untitled 12-10-2026 01-33-16_10
+  - first:
+      213: 2832285012931166360
+    second: Untitled 12-10-2026 01-33-16_11
+  - first:
+      213: -3322633207251245012
+    second: Untitled 12-10-2026 01-33-16_12
+  - first:
+      213: 6904377546401128282
+    second: Untitled 12-10-2026 01-33-16_13
+  - first:
+      213: 3745874926961616202
+    second: Untitled 12-10-2026 01-33-16_14
+  - first:
+      213: 5697114239464122396
+    second: Untitled 12-10-2026 01-33-16_15
+  - first:
+      213: -1919796657180275911
+    second: Untitled 12-10-2026 01-33-16_16
+  - first:
+      213: 2197988236486593361
+    second: Untitled 12-10-2026 01-33-16_17
+  - first:
+      213: -3546066215590625364
+    second: Untitled 12-10-2026 01-33-16_18
+  - first:
+      213: 3386332495719774785
+    second: Untitled 12-10-2026 01-33-16_19
+  - first:
+      213: 8474482650053594755
+    second: Untitled 12-10-2026 01-33-16_20
+  - first:
+      213: 1787212987855699287
+    second: Untitled 12-10-2026 01-33-16_21
+  - first:
+      213: -4541100550967826995
+    second: Untitled 12-10-2026 01-33-16_22
+  - first:
+      213: 5567710643080945385
+    second: Untitled 12-10-2026 01-33-16_23
+  - first:
+      213: 5363631575678362533
+    second: Untitled 12-10-2026 01-33-16_24
+  - first:
+      213: 1024355370281194559
+    second: Untitled 12-10-2026 01-33-16_25
+  - first:
+      213: -4437815482452091323
+    second: Untitled 12-10-2026 01-33-16_26
+  - first:
+      213: 3854422142506153376
+    second: Untitled 12-10-2026 01-33-16_27
+  - first:
+      213: -4145589696477250289
+    second: Untitled 12-10-2026 01-33-16_28
+  - first:
+      213: -2789977447784609811
+    second: Untitled 12-10-2026 01-33-16_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Untitled 12-10-2026 01-33-16_0
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 682
+        width: 82
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2632429e0d58679d0800000000000000
+      internalID: -2776884987916180638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled 12-10-2026 01-33-16_1
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 647
+        width: 92
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20355afaa1a71800800000000000000
+      internalID: 583112432484167723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6e824057750bae640a0c6a4603d1ef28
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Untitled 12-10-2026 01-33-16_0: -2776884987916180638
+      Untitled 12-10-2026 01-33-16_1: 583112432484167723
+      Untitled 12-10-2026 01-33-16_10: -6320099306144685723
+      Untitled 12-10-2026 01-33-16_11: 2832285012931166360
+      Untitled 12-10-2026 01-33-16_12: -3322633207251245012
+      Untitled 12-10-2026 01-33-16_13: 6904377546401128282
+      Untitled 12-10-2026 01-33-16_14: 3745874926961616202
+      Untitled 12-10-2026 01-33-16_15: 5697114239464122396
+      Untitled 12-10-2026 01-33-16_16: -1919796657180275911
+      Untitled 12-10-2026 01-33-16_17: 2197988236486593361
+      Untitled 12-10-2026 01-33-16_18: -3546066215590625364
+      Untitled 12-10-2026 01-33-16_19: 3386332495719774785
+      Untitled 12-10-2026 01-33-16_2: -4384016836173923425
+      Untitled 12-10-2026 01-33-16_20: 8474482650053594755
+      Untitled 12-10-2026 01-33-16_21: 1787212987855699287
+      Untitled 12-10-2026 01-33-16_22: -4541100550967826995
+      Untitled 12-10-2026 01-33-16_23: 5567710643080945385
+      Untitled 12-10-2026 01-33-16_24: 5363631575678362533
+      Untitled 12-10-2026 01-33-16_25: 1024355370281194559
+      Untitled 12-10-2026 01-33-16_26: -4437815482452091323
+      Untitled 12-10-2026 01-33-16_27: 3854422142506153376
+      Untitled 12-10-2026 01-33-16_28: -4145589696477250289
+      Untitled 12-10-2026 01-33-16_29: -2789977447784609811
+      Untitled 12-10-2026 01-33-16_3: -7297390399651267294
+      Untitled 12-10-2026 01-33-16_4: -2861723708720574297
+      Untitled 12-10-2026 01-33-16_5: 2221423593968640030
+      Untitled 12-10-2026 01-33-16_6: -5289641909597759195
+      Untitled 12-10-2026 01-33-16_7: 5295653276435244587
+      Untitled 12-10-2026 01-33-16_8: -2287737229137281708
+      Untitled 12-10-2026 01-33-16_9: -2587324297072945922
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
