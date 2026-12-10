@@ -7,18 +7,19 @@ public class CharacterData : ScriptableObject
     public string characterName;
     [TextArea] public string description;
     public GameObject prefab;
+    public WeaponData startingWeapon; // <-- ДОБАВЛЕНО: Стартовое оружие
 
     [Header("Иконка в меню")]
-    public Sprite menuIcon;          // иконка на кнопке
-    public Sprite normalStateSprite; // подложка обычная
-    public Sprite selectedStateSprite; // подложка выбранная
+    public Sprite menuIcon;
+    public Sprite normalStateSprite;
+    public Sprite selectedStateSprite;
 
     [Header("Панель информации")]
-    public Sprite fullCharacterSprite;   // большая картинка персонажа
-    public Sprite weaponSprite;          // картинка оружия
+    public Sprite fullCharacterSprite;
+    public Sprite weaponSprite;
 
     [Header("Заблокирован")]
     public bool isUnlocked = false;
-    public Sprite lockedSilhouetteSprite; // силуэт для заблокированного
-    [TextArea] public string unlockDescription; // как разблокировать
+    public Sprite lockedSilhouetteSprite;
+    [TextArea] public string unlockDescription;
 }

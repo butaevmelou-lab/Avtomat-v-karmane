@@ -15,7 +15,7 @@ public class MainMenuUI : MonoBehaviour
         if (totalCoinsText != null)
         {
             int coins = SaveManager.GetTotalCoins();
-            totalCoinsText.text = $"Монеты: {coins}";
+            totalCoinsText.text = $"{coins}";
         }
     }
 }
