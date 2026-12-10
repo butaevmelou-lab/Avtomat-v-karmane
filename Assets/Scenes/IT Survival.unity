@@ -1006,8 +1006,8 @@ MonoBehaviour:
   player: {fileID: 1898905184}
   chunkPrefab: {fileID: 2051342467435717150, guid: d9f54e1686ccb764a86b648acd1a43d8, type: 3}
   chunkWidth: 1203
-  totalChunks: 3
-  bufferDistance: 800
+  totalChunks: 2
+  bufferDistance: 100
 --- !u!4 &416472050
 Transform:
   m_ObjectHideFlags: 0
@@ -3008,7 +3008,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &951706528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7888,10 +7888,6 @@ PrefabInstance:
     - target: {fileID: 7211320224747513823, guid: 612f91924cde8ed4d99aa32bc7f0b79a, type: 3}
       propertyPath: m_Name
       value: Pixel Perfect Camera
-      objectReference: {fileID: 0}
-    - target: {fileID: 7211320224747513823, guid: 612f91924cde8ed4d99aa32bc7f0b79a, type: 3}
-      propertyPath: m_TagString
-      value: MainCamera
       objectReference: {fileID: 0}
     - target: {fileID: 9184131567404807728, guid: 612f91924cde8ed4d99aa32bc7f0b79a, type: 3}
       propertyPath: target
