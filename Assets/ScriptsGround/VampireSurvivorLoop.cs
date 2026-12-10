@@ -5,60 +5,72 @@ public class VampireSurvivorLoop : MonoBehaviour
 {
     [Header("Ссылки")]
     public Transform player;
-    public GameObject chunkPrefab; // Ваш префаб с частью карты
+    public GameObject chunkPrefab;
 
-    [Header("Настройки")]
-    public int chunkWidth = 20;    // Ширина чанка в юнитах (тайлах)
-    public int totalChunks = 2;    // Сколько всего чанков на сцене (для коридора хватит 2 или 3)
+    [Header("Настройки карты")]
+    public float chunkWidth = 1203f; // ВПИШИТЕ СЮДА ВАШЕ РЕАЛЬНОЕ ЧИСЛО ИЗ ЛОГОВ
+    public int totalChunks = 3;
+
+    [Header("Настройки спавна")]
+    public float bufferDistance = 100f; // Отступ можно сделать побольше
 
     private List<GameObject> chunks = new List<GameObject>();
+    private Camera mainCamera;
 
     void Start()
     {
+        mainCamera = Camera.main;
+        if (mainCamera == null) { Debug.LogError("Нет камеры!"); return; }
         if (player == null) player = GameObject.FindGameObjectWithTag("Player").transform;
+        if (player == null) { Debug.LogError("Нет игрока!"); return; }
+        if (chunkPrefab == null) { Debug.LogError("Нет префаба!"); return; }
 
-        // Создаем чанки при старте игры
         for (int i = 0; i < totalChunks; i++)
         {
-            GameObject newChunk = Instantiate(chunkPrefab, new Vector3(i * chunkWidth, 0, 0), Quaternion.identity, transform);
+            // Исправленный спавн: (i - 1) ставит первый чанк СЛЕВА от нуля (игрока)
+            GameObject newChunk = Instantiate(chunkPrefab, new Vector3((i - 1) * chunkWidth, 0, 0), Quaternion.identity, transform);
             chunks.Add(newChunk);
         }
     }
 
     void Update()
     {
-        if (player == null) return;
+        if (mainCamera == null || player == null || chunks.Count == 0) return;
 
-        // Проверяем каждый чанк
+        float rightEdgeOfScreen = mainCamera.ViewportToWorldPoint(new Vector3(1, 0, 0)).x;
+        float leftEdgeOfScreen = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, 0)).x;
+
+        float despawnRight = rightEdgeOfScreen + bufferDistance;
+        float despawnLeft = leftEdgeOfScreen - bufferDistance;
+
+        bool chunkMovedThisFrame = false;
+
         for (int i = 0; i < chunks.Count; i++)
         {
+            if (chunkMovedThisFrame) break;
+
             GameObject chunk = chunks[i];
-            float playerX = player.position.x;
             float chunkX = chunk.transform.position.x;
+            float chunkRightEdge = chunkX + chunkWidth;
+            float chunkLeftEdge = chunkX;
 
-            // Если игрок ушел далеко ВПРАВО от этого чанка (чанк остался позади)
-            if (playerX - chunkX > chunkWidth * 1.5f)
+            if (chunkRightEdge < despawnLeft)
             {
-                // Перемещаем этот чанк вперед (в самый конец)
-                // Находим самый правый чанк, чтобы поставить новый за ним
                 float maxX = float.MinValue;
-                foreach (var c in chunks)
-                {
-                    if (c.transform.position.x > maxX) maxX = c.transform.position.x;
-                }
-                chunk.transform.position = new Vector3(maxX + chunkWidth, chunk.transform.position.y, chunk.transform.position.z);
-            }
+                foreach (var c in chunks) if (c.transform.position.x > maxX) maxX = c.transform.position.x;
 
-            // Если игрок ушел далеко ВЛЕВО от этого чанка (чанк остался впереди)
-            else if (chunkX - playerX > chunkWidth * 1.5f)
+                chunk.transform.position = new Vector3(maxX + chunkWidth, chunk.transform.position.y, chunk.transform.position.z);
+                chunkMovedThisFrame = true;
+                Debug.Log("<color=green>ПЕРЕСТАНОВКА ВПРАВО!</color>");
+            }
+            else if (chunkLeftEdge > despawnRight)
             {
-                // Перемещаем этот чанк назад (в самое начало)
                 float minX = float.MaxValue;
-                foreach (var c in chunks)
-                {
-                    if (c.transform.position.x < minX) minX = c.transform.position.x;
-                }
+                foreach (var c in chunks) if (c.transform.position.x < minX) minX = c.transform.position.x;
+
                 chunk.transform.position = new Vector3(minX - chunkWidth, chunk.transform.position.y, chunk.transform.position.z);
+                chunkMovedThisFrame = true;
+                Debug.Log("<color=blue>ПЕРЕСТАНОВКА ВЛЕВО!</color>");
             }
         }
     }
