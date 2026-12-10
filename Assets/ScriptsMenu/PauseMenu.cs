@@ -57,9 +57,17 @@ public class PauseMenu : MonoBehaviour
     public void GoToMainMenu()
     {
         if (GameDataManager.Instance != null)
+        {
             GameDataManager.Instance.isGameActive = false;
 
+            // СОХРАНЯЕМ ЗАРАБОТАННЫЕ МОНЕТЫ
+            if (GameDataManager.Instance.goldEarned > 0)
+            {
+                SaveManager.AddCoins(GameDataManager.Instance.goldEarned);
+            }
+        }
+
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainScene");
+        SceneManager.LoadScene("MainMenu");
     }
 }
