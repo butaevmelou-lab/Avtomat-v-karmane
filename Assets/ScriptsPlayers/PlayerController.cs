@@ -10,6 +10,9 @@ public class PlayerController : MonoBehaviour
     public float baseSpeed = 5f; // Базовая скорость (ваша старая speed)
     private float currentSpeed;  // Текущая скорость с учетом баффов
 
+    [Header("Оружия")]
+    public Transform weaponTransform; // Перетащите сюда префаб когтей
+
     // Переменные для запоминания направления
     private float lastMoveX = 0f;
     private float lastMoveY = -1f; // По умолчанию смотрит вниз
@@ -55,6 +58,28 @@ public class PlayerController : MonoBehaviour
         // 5. Передаем последнее направление для состояния Покоя (Idle)
         animator.SetFloat("LastX", lastMoveX);
         animator.SetFloat("LastY", lastMoveY);
+
+
+        // Если идем вправо
+        if (moveX > 0)
+        {
+            weaponTransform.localScale = new Vector3(1, 1, 1); // Смотрим вправо
+            weaponTransform.localRotation = Quaternion.Euler(0, 0, 0);
+        }
+        // Если идем влево
+        else if (moveX < 0)
+        {
+            weaponTransform.localScale = new Vector3(-1, 1, 1); // Отражаем по X (смотрим влево)
+            weaponTransform.localRotation = Quaternion.Euler(0, 0, 0);
+        }
+
+        // Если у вас TOP-DOWN (вид сверху) и нужно крутить на 360 градусов:
+        /*
+        if (moveX != 0 || moveY != 0) {
+            float angle = Mathf.Atan2(moveY, moveX) * Mathf.Rad2Deg;
+            weaponTransform.rotation = Quaternion.Euler(0, 0, angle);
+        }
+        */
     }
 
     // Метод для расчета скорости с учетом баффов
@@ -77,4 +102,6 @@ public class PlayerController : MonoBehaviour
         // Применяем бонус. Если баффов нет, бонус = 0, и скорость = baseSpeed
         currentSpeed = baseSpeed * (1f + speedBonusPercent / 100f);
     }
+
+
 }
