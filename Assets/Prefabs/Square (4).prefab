@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2821948675161909343}
   - component: {fileID: 5329882500501993694}
   - component: {fileID: 6567707293489373143}
+  - component: {fileID: -4152049153424736307}
   m_Layer: 0
   m_Name: Square (4)
   m_TagString: Untagged
@@ -106,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b16378a14eae01146a444881c036e9a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 100
+  maxHealth: 60
 --- !u!114 &6567707293489373143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,3 +126,18 @@ MonoBehaviour:
   smallChance: 10
   mediumChance: 30
   largeChance: 60
+--- !u!114 &-4152049153424736307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7303740649481157784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a28d9689f99cbab49b4bd0817d32f702, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  moveSpeed: 4
+  damage: 10
+  damageCooldown: 1

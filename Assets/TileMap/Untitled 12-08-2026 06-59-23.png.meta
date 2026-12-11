@@ -122,8 +122,8 @@ TextureImporter:
         y: 87
         width: 244
         height: 156
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.50000006, y: 0.35}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 73f5c49614b693e4ebdf3829fa37541a
     internalID: 0
     vertices: []
     indices: 
