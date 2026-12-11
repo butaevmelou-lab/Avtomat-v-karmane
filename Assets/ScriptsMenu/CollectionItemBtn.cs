@@ -3,10 +3,10 @@ using UnityEngine.UI;
 
 public class CollectionItemBtn : MonoBehaviour
 {
-    [Header("Данные предмета")]
-    public WeaponData weaponData;
-    public BuffData buffData;
-    public ItemData itemData; // <-- НОВОЕ ПОЛЕ для простых предметов
+    [Header("Данные предмета (заполняется из кода)")]
+    public string itemName;
+    public string itemDescription;
+    public Sprite itemIcon;
 
     [Header("Настройки кнопки")]
     public Image iconImage;
@@ -14,13 +14,11 @@ public class CollectionItemBtn : MonoBehaviour
 
     void Start()
     {
-        // Автоматически ставим иконку на кнопку при запуске
-        if (weaponData != null && iconImage != null)
-            iconImage.sprite = weaponData.icon;
-        else if (buffData != null && iconImage != null)
-            iconImage.sprite = buffData.icon;
-        else if (itemData != null && iconImage != null) // <-- Проверка для предмета
-            iconImage.sprite = itemData.icon;
+        // Ставим иконку при запуске
+        if (itemIcon != null && iconImage != null)
+        {
+            iconImage.sprite = itemIcon;
+        }
     }
 
     // Вызывается по клику на кнопку
@@ -28,11 +26,6 @@ public class CollectionItemBtn : MonoBehaviour
     {
         if (infoPanel == null) return;
 
-        if (weaponData != null)
-            infoPanel.ShowInfo(weaponData.weaponName, weaponData.description, weaponData.icon);
-        else if (buffData != null)
-            infoPanel.ShowInfo(buffData.buffName, buffData.description, buffData.icon);
-        else if (itemData != null) // <-- Показ простого предмета
-            infoPanel.ShowInfo(itemData.itemName, itemData.description, itemData.icon);
+        infoPanel.ShowInfo(itemName, itemDescription, itemIcon);
     }
 }
