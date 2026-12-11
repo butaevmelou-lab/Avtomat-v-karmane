@@ -3049,7 +3049,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &743498864
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5395,7 +5395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1155945378
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11241,8 +11241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelection
   characters:
   - {fileID: 11400000, guid: a5f89f86321b24742b38ea5197dbc9fd, type: 2}
-  - {fileID: 11400000, guid: a5f89f86321b24742b38ea5197dbc9fd, type: 2}
-  - {fileID: 11400000, guid: a5f89f86321b24742b38ea5197dbc9fd, type: 2}
+  - {fileID: 11400000, guid: e6190897e199c4a46a7bb43443c944aa, type: 2}
   locations:
   - {fileID: 11400000, guid: 4be34a3070a0cb7419f4004819cc39be, type: 2}
 --- !u!1 &2010828622
