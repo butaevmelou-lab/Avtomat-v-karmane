@@ -142,5 +142,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68ab471a7bfd41c4b99593b65208fdb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealingPickup
-  healAmount: 50
+  healAmount: 25
   pickupEffect: {fileID: 0}
