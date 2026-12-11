@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class VampireSurvivorLoop : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class VampireSurvivorLoop : MonoBehaviour
 
     private List<GameObject> chunks = new List<GameObject>();
     private Camera mainCamera;
+
+    public event Action<GameObject> OnChunkMoved;
 
     void Start()
     {
@@ -60,6 +63,7 @@ public class VampireSurvivorLoop : MonoBehaviour
                 foreach (var c in chunks) if (c.transform.position.x > maxX) maxX = c.transform.position.x;
 
                 chunk.transform.position = new Vector3(maxX + chunkWidth, chunk.transform.position.y, chunk.transform.position.z);
+                OnChunkMoved?.Invoke(chunk);
                 chunkMovedThisFrame = true;
                 Debug.Log("<color=green>ПЕРЕСТАНОВКА ВПРАВО!</color>");
             }
@@ -69,6 +73,7 @@ public class VampireSurvivorLoop : MonoBehaviour
                 foreach (var c in chunks) if (c.transform.position.x < minX) minX = c.transform.position.x;
 
                 chunk.transform.position = new Vector3(minX - chunkWidth, chunk.transform.position.y, chunk.transform.position.z);
+                OnChunkMoved?.Invoke(chunk);
                 chunkMovedThisFrame = true;
                 Debug.Log("<color=blue>ПЕРЕСТАНОВКА ВЛЕВО!</color>");
             }
